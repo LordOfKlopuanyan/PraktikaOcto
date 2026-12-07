@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://d8r5i0qcex6y"]
+
+[ext_resource type="FontFile" uid="uid://wqmodnl42ee1" path="res://Assets/Fonts/PixelatedBig.ttf" id="1_fyphc"]
+[ext_resource type="Script" uid="uid://dgsmmsyr6vx7i" path="res://Scripts/UI/next_turn_but.gd" id="1_wv7lt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wv7lt"]
+
+[node name="Next_Turn_But" type="Node2D"]
+script = ExtResource("1_wv7lt")
+
+[node name="NextTurn" type="Button" parent="."]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -186.5
+offset_top = -37.0
+offset_right = 186.5
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_fyphc")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxEmpty_wv7lt")
+text = "Next turn"
+autowrap_mode = 3
+
+[connection signal="pressed" from="NextTurn" to="." method="_on_next_turn_pressed"]

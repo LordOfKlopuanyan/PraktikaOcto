@@ -1,0 +1,177 @@
+[gd_scene load_steps=15 format=3 uid="uid://d1rm63lbpkr12"]
+
+[ext_resource type="Texture2D" uid="uid://c2lnlo4ywmptd" path="res://Assets/Sprites/Characters/Ingame/TemplateAnimation.png" id="1_4n4y4"]
+[ext_resource type="Script" uid="uid://pt65egc6osn8" path="res://Scripts/Core/Battle/battle.gd" id="1_ctrys"]
+[ext_resource type="FontFile" uid="uid://1gkx56610jsl" path="res://Assets/Fonts/PixelatedNums.otf" id="3_hi0bj"]
+[ext_resource type="Texture2D" uid="uid://be04ux55honet" path="res://Assets/Sprites/Characters/Ingame/TemplateAnimation2.png" id="3_jh3h6"]
+[ext_resource type="Script" uid="uid://bepo8g0od2t1j" path="res://Scripts/Core/Battle/card_manager.gd" id="6_86m7q"]
+[ext_resource type="Script" uid="uid://lalob3entvoe" path="res://Scripts/Core/Battle/player_hand.gd" id="6_su0sa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jh3h6"]
+atlas = ExtResource("1_4n4y4")
+region = Rect2(0, 0, 300, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_su0sa"]
+atlas = ExtResource("1_4n4y4")
+region = Rect2(300, 0, 300, 400)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uprdy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jh3h6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_su0sa")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hi0bj"]
+bg_color = Color(0.40514275, 0.081856094, 0.13233665, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ctrys"]
+bg_color = Color(0.99999994, 0.1761944, 0.22078133, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owihk"]
+atlas = ExtResource("3_jh3h6")
+region = Rect2(0, 0, 300, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86m7q"]
+atlas = ExtResource("3_jh3h6")
+region = Rect2(300, 0, 300, 400)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_su0sa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owihk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_86m7q")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Battle" type="Node2D"]
+script = ExtResource("1_ctrys")
+
+[node name="Player" type="AnimatedSprite2D" parent="."]
+position = Vector2(92, 379)
+scale = Vector2(0.55, 0.55)
+sprite_frames = SubResource("SpriteFrames_uprdy")
+autoplay = "default"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Player"]
+offset_left = -121.81818
+offset_top = 158.18181
+offset_right = 61.818176
+offset_bottom = 243.63634
+
+[node name="HP_Player" type="ProgressBar" parent="Player/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.4
+theme_override_styles/background = SubResource("StyleBoxFlat_hi0bj")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ctrys")
+show_percentage = false
+
+[node name="HP_PlayerValue" type="Label" parent="Player/VBoxContainer/HP_Player"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_hi0bj")
+theme_override_font_sizes/font_size = 32
+text = "0/0"
+horizontal_alignment = 1
+vertical_alignment = 3
+
+[node name="Effects_Player" type="HBoxContainer" parent="Player/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.6
+
+[node name="Enemy" type="AnimatedSprite2D" parent="."]
+position = Vector2(959, 382.00003)
+scale = Vector2(0.5079167, 0.5079167)
+sprite_frames = SubResource("SpriteFrames_su0sa")
+autoplay = "default"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Enemy"]
+anchors_preset = -1
+anchor_left = 1.7620001
+anchor_top = 1.0020001
+anchor_right = 1.7620001
+anchor_bottom = 1.0020001
+offset_left = -563.7899
+offset_top = -242.61823
+offset_right = -380.15356
+offset_bottom = -157.1637
+
+[node name="HP_Enemy" type="ProgressBar" parent="Enemy/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.4
+theme_override_styles/background = SubResource("StyleBoxFlat_hi0bj")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ctrys")
+show_percentage = false
+
+[node name="HP_EnemyValue" type="Label" parent="Enemy/VBoxContainer/HP_Enemy"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_hi0bj")
+theme_override_font_sizes/font_size = 32
+text = "0/0"
+horizontal_alignment = 1
+vertical_alignment = 3
+
+[node name="Effects_Enemy" type="HBoxContainer" parent="Enemy/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.6
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Point" type="Node2D" parent="CanvasLayer"]
+unique_name_in_owner = true
+position = Vector2(1133, 467)
+
+[node name="Point2" type="Node2D" parent="CanvasLayer"]
+unique_name_in_owner = true
+position = Vector2(1306, 120)
+
+[node name="Point3" type="Node2D" parent="CanvasLayer"]
+unique_name_in_owner = true
+position = Vector2(1512, 470)
+
+[node name="Point4" type="Node2D" parent="CanvasLayer"]
+unique_name_in_owner = true
+position = Vector2(1704, 122)
+
+[node name="Point5" type="Node2D" parent="CanvasLayer"]
+unique_name_in_owner = true
+position = Vector2(1860, 473)
+
+[node name="CardManager" type="Node2D" parent="."]
+unique_name_in_owner = true
+z_index = 1
+script = ExtResource("6_86m7q")
+
+[node name="PlayerHand" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("6_su0sa")

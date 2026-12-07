@@ -1,0 +1,338 @@
+[gd_scene load_steps=10 format=3 uid="uid://clceiekpyjjaq"]
+
+[ext_resource type="Script" uid="uid://82urnbkhvp2o" path="res://Scripts/Objects/card_ui.gd" id="1_1mm4d"]
+[ext_resource type="Material" uid="uid://cb6spunywtr7i" path="res://Assets/Shaders/OutlineShader.tres" id="2_6mmtx"]
+[ext_resource type="Texture2D" uid="uid://3il8hq3h0u6v" path="res://Assets/Sprites/Cards/CardLayout/UnfinishedCard1.png" id="2_mnsbx"]
+[ext_resource type="FontFile" uid="uid://wqmodnl42ee1" path="res://Assets/Fonts/PixelatedBig.ttf" id="2_r5b44"]
+[ext_resource type="FontFile" uid="uid://t57ym07jfrvc" path="res://Assets/Fonts/PixelatedBold.ttf" id="3_yy162"]
+[ext_resource type="FontFile" uid="uid://1gkx56610jsl" path="res://Assets/Fonts/PixelatedNums.otf" id="4_yy162"]
+[ext_resource type="FontFile" uid="uid://dmufo0hsm6kju" path="res://Assets/Fonts/Pixelated.ttf" id="5_oexah"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oexah"]
+size = Vector2(1971.9058, 58.889053)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r5b44"]
+bg_color = Color(0.23921569, 0.23921569, 0.23921569, 1)
+border_width_left = 2
+border_width_top = 3
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="CardUI" type="Node2D"]
+position = Vector2(1, 1)
+script = ExtResource("1_1mm4d")
+
+[node name="Card" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+material = ExtResource("2_6mmtx")
+position = Vector2(123, 187)
+texture = ExtResource("2_mnsbx")
+region_enabled = true
+region_rect = Rect2(110.088486, 70.98474, 263.56946, 393.27844)
+
+[node name="Cost" type="Label" parent="Card"]
+unique_name_in_owner = true
+offset_left = -126.0
+offset_top = -192.0
+offset_right = -72.0
+offset_bottom = -135.0
+theme_override_fonts/font = ExtResource("2_r5b44")
+theme_override_font_sizes/font_size = 31
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+visible_characters = 3
+visible_ratio = 3.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Card"]
+offset_left = -61.0
+offset_top = -197.0
+offset_right = 119.0
+offset_bottom = -138.0
+theme_override_constants/margin_top = -5
+
+[node name="Name" type="Label" parent="Card/MarginContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("3_yy162")
+theme_override_font_sizes/font_size = 32
+text = "ыыыыыыыыы"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Amount" type="Label" parent="Card"]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -183.0
+offset_top = -248.0
+offset_right = -141.0
+offset_bottom = -202.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("3_yy162")
+theme_override_font_sizes/font_size = 32
+text = "x3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="Card"]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.85600007
+anchor_right = 0.5
+anchor_bottom = 0.85600007
+offset_left = -231.5
+offset_top = -248.40802
+offset_right = -31.5
+offset_bottom = -195.40802
+
+[node name="KeyActions" type="Label" parent="Card/CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "⚔⛉⚔"
+
+[node name="KeyWeapon" type="Label" parent="Card"]
+unique_name_in_owner = true
+offset_left = -120.0
+offset_top = -127.0
+offset_right = -92.0
+offset_bottom = -99.0
+theme_override_font_sizes/font_size = 20
+text = "🪓"
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(92, 149)
+scale = Vector2(0.024544783, 1.2803738)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+show_behind_parent = true
+position = Vector2(1181.5139, 28.507317)
+scale = Vector2(5, 4.9999995)
+shape = SubResource("RectangleShape2D_oexah")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="CardInfo" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_left = 182.0
+offset_right = 361.0
+offset_bottom = 274.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r5b44")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CardInfo"]
+layout_mode = 2
+mouse_filter = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CardInfo/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="CardInfo/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_vertical = 2
+size_flags_stretch_ratio = 0.58
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="SpecEff" type="RichTextLabel" parent="CardInfo/ScrollContainer/VBoxContainer/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_yy162")
+theme_override_font_sizes/normal_font_size = 16
+text = "При испольльзовании делает что-то"
+fit_content = true
+
+[node name="Skill1" type="HBoxContainer" parent="CardInfo/ScrollContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CardInfo/ScrollContainer/VBoxContainer/Skill1"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.61
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 5
+
+[node name="AttackShow" type="RichTextLabel" parent="CardInfo/ScrollContainer/VBoxContainer/Skill1/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/bold_font = ExtResource("4_yy162")
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 16
+bbcode_enabled = true
+text = "⚔
+[b]12 ~ 23[/b]"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="CardInfo/ScrollContainer/VBoxContainer/Skill1"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.72
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 5
+
+[node name="AttackDesc" type="RichTextLabel" parent="CardInfo/ScrollContainer/VBoxContainer/Skill1/MarginContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("5_oexah")
+theme_override_fonts/bold_font = ExtResource("4_yy162")
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 32
+bbcode_enabled = true
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Skill2" type="HBoxContainer" parent="CardInfo/ScrollContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CardInfo/ScrollContainer/VBoxContainer/Skill2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.61
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 5
+
+[node name="AttackShow2" type="RichTextLabel" parent="CardInfo/ScrollContainer/VBoxContainer/Skill2/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/bold_font = ExtResource("4_yy162")
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 16
+bbcode_enabled = true
+text = "⚔
+[b]12 ~ 23[/b]"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="CardInfo/ScrollContainer/VBoxContainer/Skill2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.72
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 5
+
+[node name="AttackDesc2" type="RichTextLabel" parent="CardInfo/ScrollContainer/VBoxContainer/Skill2/MarginContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("5_oexah")
+theme_override_fonts/bold_font = ExtResource("4_yy162")
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 32
+bbcode_enabled = true
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Skill3" type="HBoxContainer" parent="CardInfo/ScrollContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CardInfo/ScrollContainer/VBoxContainer/Skill3"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.61
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 5
+
+[node name="AttackShow3" type="RichTextLabel" parent="CardInfo/ScrollContainer/VBoxContainer/Skill3/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/bold_font = ExtResource("4_yy162")
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 16
+bbcode_enabled = true
+text = "⚔
+[b]12 ~ 23[/b]"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="CardInfo/ScrollContainer/VBoxContainer/Skill3"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.72
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 5
+
+[node name="AttackDesc3" type="RichTextLabel" parent="CardInfo/ScrollContainer/VBoxContainer/Skill3/MarginContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("5_oexah")
+theme_override_fonts/bold_font = ExtResource("4_yy162")
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 32
+bbcode_enabled = true
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

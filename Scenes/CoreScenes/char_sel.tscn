@@ -1,0 +1,701 @@
+[gd_scene load_steps=13 format=3 uid="uid://bgjgvtlr6ef2f"]
+
+[ext_resource type="FontFile" uid="uid://t57ym07jfrvc" path="res://Assets/Fonts/PixelatedBold.ttf" id="1_k021u"]
+[ext_resource type="Script" uid="uid://u7214knyim11" path="res://Scripts/Menus/char_sel.gd" id="1_mmg5k"]
+[ext_resource type="FontFile" uid="uid://dmufo0hsm6kju" path="res://Assets/Fonts/Pixelated.ttf" id="2_mmg5k"]
+[ext_resource type="Texture2D" uid="uid://cqgmf8dgfoddc" path="res://Assets/Sprites/Characters/Story/CharTemp.png" id="4_mmg5k"]
+[ext_resource type="Texture2D" uid="uid://c0r4hpmjcekt5" path="res://Assets/Sprites/UI/Menu/TempCard.png" id="5_o2h5n"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a732h"]
+bg_color = Color(0.17254902, 0.18039216, 0.16470589, 0.18039216)
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7a20y"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 10
+border_width_top = 6
+border_width_right = 10
+border_color = Color(0, 0, 0, 0.14117648)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k021u"]
+bg_color = Color(0, 0, 0, 0.09019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o2h5n"]
+bg_color = Color(0, 0, 0, 0.38431373)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+anti_aliasing = false
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o2h5n"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mmg5k"]
+bg_color = Color(0, 0, 0, 0.384)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+anti_aliasing = false
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mmg5k"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mmg5k")
+
+[node name="Character" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.45100003
+anchor_bottom = 0.77500004
+offset_right = -0.92004395
+offset_bottom = -6.1035156e-05
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_a732h")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Character"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="MarginContainer" type="MarginContainer" parent="Character/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.01
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="Title" type="Label" parent="Character/VBoxContainer/MarginContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_k021u")
+theme_override_font_sizes/font_size = 82
+text = "<Title>"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="Character/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.08
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = -15
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="Naming" type="Label" parent="Character/VBoxContainer/MarginContainer2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_mmg5k")
+theme_override_font_sizes/font_size = 64
+text = "<Name>"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="HSeparator" type="HSeparator" parent="Character/VBoxContainer"]
+layout_mode = 2
+size_flags_stretch_ratio = 0.1
+theme_override_styles/separator = SubResource("StyleBoxFlat_7a20y")
+
+[node name="DescriptionBlock" type="ScrollContainer" parent="Character/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.8
+
+[node name="MarginContainer" type="MarginContainer" parent="Character/VBoxContainer/DescriptionBlock"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 5
+
+[node name="Description" type="Label" parent="Character/VBoxContainer/DescriptionBlock/MarginContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("2_mmg5k")
+theme_override_font_sizes/font_size = 48
+text = "<Description>"
+autowrap_mode = 3
+
+[node name="EquipmentBlock" type="ScrollContainer" parent="Character/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Character/VBoxContainer/EquipmentBlock"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="WeaponNBlock" type="MarginContainer" parent="Character/VBoxContainer/EquipmentBlock/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_stretch_ratio = 0.15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="WeaponName" type="Label" parent="Character/VBoxContainer/EquipmentBlock/VBoxContainer/WeaponNBlock"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_k021u")
+theme_override_font_sizes/font_size = 48
+text = "Без оружия"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="WeaponDBlock" type="MarginContainer" parent="Character/VBoxContainer/EquipmentBlock/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_stretch_ratio = 0.1
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 5
+
+[node name="WeaponDesc" type="Label" parent="Character/VBoxContainer/EquipmentBlock/VBoxContainer/WeaponDBlock"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_mmg5k")
+theme_override_font_sizes/font_size = 32
+autowrap_mode = 2
+
+[node name="ItemsNBlock" type="MarginContainer" parent="Character/VBoxContainer/EquipmentBlock/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_stretch_ratio = 0.15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="ItemsHeader" type="Label" parent="Character/VBoxContainer/EquipmentBlock/VBoxContainer/ItemsNBlock"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_k021u")
+theme_override_font_sizes/font_size = 48
+text = "Предметы"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ItemsDBlock" type="MarginContainer" parent="Character/VBoxContainer/EquipmentBlock/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_stretch_ratio = 0.1
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 5
+
+[node name="Items" type="Label" parent="Character/VBoxContainer/EquipmentBlock/VBoxContainer/ItemsDBlock"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_mmg5k")
+theme_override_font_sizes/font_size = 32
+text = "Предметов нет"
+autowrap_mode = 2
+
+[node name="PassivesNBlock" type="MarginContainer" parent="Character/VBoxContainer/EquipmentBlock/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_stretch_ratio = 0.15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="PassivesHeader" type="Label" parent="Character/VBoxContainer/EquipmentBlock/VBoxContainer/PassivesNBlock"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_k021u")
+theme_override_font_sizes/font_size = 48
+text = "Пассивные способности"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="PassivesDBlock" type="MarginContainer" parent="Character/VBoxContainer/EquipmentBlock/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_stretch_ratio = 0.1
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 5
+
+[node name="PassivesDescription" type="Label" parent="Character/VBoxContainer/EquipmentBlock/VBoxContainer/PassivesDBlock"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_mmg5k")
+theme_override_font_sizes/font_size = 32
+text = "Пассивных навыков нет"
+autowrap_mode = 2
+
+[node name="ArtifactsNBlock" type="MarginContainer" parent="Character/VBoxContainer/EquipmentBlock/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_stretch_ratio = 0.15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="ArtifactsHeader" type="Label" parent="Character/VBoxContainer/EquipmentBlock/VBoxContainer/ArtifactsNBlock"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_k021u")
+theme_override_font_sizes/font_size = 48
+text = "Артефакты"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ArtifactsDBlock" type="MarginContainer" parent="Character/VBoxContainer/EquipmentBlock/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_stretch_ratio = 0.1
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 5
+
+[node name="Artifacts" type="Label" parent="Character/VBoxContainer/EquipmentBlock/VBoxContainer/ArtifactsDBlock"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_mmg5k")
+theme_override_font_sizes/font_size = 32
+text = "Артефактов нет"
+autowrap_mode = 2
+
+[node name="HSeparator2" type="HSeparator" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.776
+anchor_right = 1.0
+anchor_bottom = 0.78000003
+offset_top = -0.08001709
+offset_bottom = -0.4000244
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+theme_override_constants/separation = 4
+theme_override_styles/separator = SubResource("StyleBoxFlat_7a20y")
+
+[node name="Stats_Gameplay" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.781
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.088012695
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_a732h")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Stats_Gameplay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+
+[node name="HP_EN" type="MarginContainer" parent="Stats_Gameplay/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.15
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Stats_Gameplay/HBoxContainer/HP_EN"]
+layout_mode = 2
+theme_override_constants/separation = 27
+
+[node name="Panel" type="Panel" parent="Stats_Gameplay/HBoxContainer/HP_EN/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_styles/panel = SubResource("StyleBoxFlat_k021u")
+
+[node name="Health" type="Label" parent="Stats_Gameplay/HBoxContainer/HP_EN/VBoxContainer/Panel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_k021u")
+theme_override_font_sizes/font_size = 64
+text = "- HP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel2" type="Panel" parent="Stats_Gameplay/HBoxContainer/HP_EN/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_styles/panel = SubResource("StyleBoxFlat_k021u")
+
+[node name="Energy" type="Label" parent="Stats_Gameplay/HBoxContainer/HP_EN/VBoxContainer/Panel2"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_k021u")
+theme_override_font_sizes/font_size = 64
+text = "- EN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MV_SP" type="MarginContainer" parent="Stats_Gameplay/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.15
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Stats_Gameplay/HBoxContainer/MV_SP"]
+layout_mode = 2
+theme_override_constants/separation = 27
+
+[node name="Panel" type="Panel" parent="Stats_Gameplay/HBoxContainer/MV_SP/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_styles/panel = SubResource("StyleBoxFlat_k021u")
+
+[node name="Moves" type="Label" parent="Stats_Gameplay/HBoxContainer/MV_SP/VBoxContainer/Panel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_k021u")
+theme_override_font_sizes/font_size = 64
+text = "- MV"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel2" type="Panel" parent="Stats_Gameplay/HBoxContainer/MV_SP/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_styles/panel = SubResource("StyleBoxFlat_k021u")
+
+[node name="Speed" type="Label" parent="Stats_Gameplay/HBoxContainer/MV_SP/VBoxContainer/Panel2"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_k021u")
+theme_override_font_sizes/font_size = 64
+text = "- SP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Gimmick" type="MarginContainer" parent="Stats_Gameplay/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 16
+
+[node name="Panel" type="Panel" parent="Stats_Gameplay/HBoxContainer/Gimmick"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k021u")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Stats_Gameplay/HBoxContainer/Gimmick/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Stats_Gameplay/HBoxContainer/Gimmick/Panel/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 3
+
+[node name="Gimmick" type="Label" parent="Stats_Gameplay/HBoxContainer/Gimmick/Panel/ScrollContainer/MarginContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+theme_override_fonts/font = ExtResource("2_mmg5k")
+theme_override_font_sizes/font_size = 48
+text = "<Gimmick>"
+autowrap_mode = 2
+
+[node name="Start" type="MarginContainer" parent="Stats_Gameplay/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 16
+
+[node name="GameStart" type="Button" parent="Stats_Gameplay/HBoxContainer/Start"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_k021u")
+theme_override_font_sizes/font_size = 112
+theme_override_styles/normal = SubResource("StyleBoxFlat_o2h5n")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o2h5n")
+text = "Start"
+
+[node name="SelectText" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.46600002
+anchor_top = 0.64400005
+anchor_right = 0.693
+anchor_bottom = 0.76500005
+offset_left = 0.16796875
+offset_top = -0.52008057
+offset_right = 0.5041504
+offset_bottom = 0.27996826
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_a732h")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SelectText"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="SelectText/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 12
+
+[node name="Desc" type="Button" parent="SelectText/HBoxContainer/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_k021u")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_mmg5k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mmg5k")
+text = "Desc."
+
+[node name="MarginContainer2" type="MarginContainer" parent="SelectText/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 12
+
+[node name="Equip" type="Button" parent="SelectText/HBoxContainer/MarginContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_k021u")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_o2h5n")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mmg5k")
+text = "Equip."
+
+[node name="CharSelect" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.46600002
+anchor_top = 0.582
+anchor_right = 0.57600003
+anchor_bottom = 0.63500005
+offset_left = 0.16796875
+offset_top = 1.4400024
+offset_right = -4.606201
+offset_bottom = 0.19995117
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_a732h")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CharSelect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="CharSelect/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 3
+
+[node name="ScrollLeft" type="Button" parent="CharSelect/HBoxContainer/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_k021u")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_mmg5k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mmg5k")
+text = "←"
+
+[node name="MarginContainer2" type="MarginContainer" parent="CharSelect/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 3
+
+[node name="ScrollRight" type="Button" parent="CharSelect/HBoxContainer/MarginContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_k021u")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_o2h5n")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mmg5k")
+text = "→"
+icon_alignment = 1
+
+[node name="Container" type="Container" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="CharacterIcon" type="Sprite2D" parent="Container"]
+unique_name_in_owner = true
+z_index = -3
+position = Vector2(-215.00009, -157.00002)
+scale = Vector2(1.0925, 1.0925)
+texture = ExtResource("4_mmg5k")
+flip_h = true
+
+[node name="EscapeButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -118.125
+offset_top = -1.0
+offset_bottom = 62.0
+grow_horizontal = 0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_k021u")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_o2h5n")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mmg5k")
+text = "×"
+icon_alignment = 1
+
+[node name="PDA_UI" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.49400002
+anchor_top = 0.54800004
+anchor_right = 0.49400002
+anchor_bottom = 0.54800004
+offset_left = -53.48004
+offset_top = -31.840027
+offset_right = 56.51996
+offset_bottom = 32.159973
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PDA" type="Label" parent="PDA_UI"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_k021u")
+theme_override_font_sizes/font_size = 64
+text = "PDA"
+horizontal_alignment = 1
+
+[node name="Card_UI" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 929.0
+offset_top = 432.0
+offset_right = 1039.0
+offset_bottom = 496.0
+
+[node name="CardSprite" type="Sprite2D" parent="Card_UI"]
+position = Vector2(63, 61)
+texture = ExtResource("5_o2h5n")
+
+[node name="MarginContainer" type="MarginContainer" parent="Card_UI/CardSprite"]
+offset_left = -78.0
+offset_top = -57.0
+offset_right = 66.0
+offset_bottom = 7.0
+
+[node name="Cards_Num" type="Label" parent="Card_UI/CardSprite/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_k021u")
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Stats_Gameplay/HBoxContainer/Start/GameStart" to="." method="_on_game_start_pressed"]
+[connection signal="pressed" from="SelectText/HBoxContainer/MarginContainer/Desc" to="." method="_on_desc_pressed"]
+[connection signal="pressed" from="SelectText/HBoxContainer/MarginContainer2/Equip" to="." method="_on_equip_pressed"]
+[connection signal="pressed" from="CharSelect/HBoxContainer/MarginContainer/ScrollLeft" to="." method="_on_scroll_left_pressed"]
+[connection signal="pressed" from="CharSelect/HBoxContainer/MarginContainer2/ScrollRight" to="." method="_on_scroll_right_pressed"]
+[connection signal="pressed" from="EscapeButton" to="." method="_on_escape_button_pressed"]

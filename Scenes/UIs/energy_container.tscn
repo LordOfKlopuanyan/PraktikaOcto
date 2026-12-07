@@ -1,0 +1,34 @@
+[gd_scene load_steps=4 format=3 uid="uid://cpf8tqycg14ok"]
+
+[ext_resource type="Texture2D" uid="uid://bp5rut4nosi5p" path="res://Assets/Sprites/UI/Battle/TempUIEnergy.png" id="1_4mwl8"]
+[ext_resource type="Script" uid="uid://rowgspsmwcox" path="res://Scripts/UI/energy_container.gd" id="1_10plc"]
+[ext_resource type="FontFile" uid="uid://wqmodnl42ee1" path="res://Assets/Fonts/PixelatedBig.ttf" id="2_4mwl8"]
+
+[node name="Energy_Container" type="Node2D"]
+script = ExtResource("1_10plc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(26.999998, 114)
+scale = Vector2(9, 9)
+texture = ExtResource("1_4mwl8")
+
+[node name="MarginContainer" type="MarginContainer" parent="Sprite2D"]
+offset_left = -28.0
+offset_top = -37.0
+offset_right = 22.0
+offset_bottom = 13.0
+
+[node name="EnergyNum" type="RichTextLabel" parent="Sprite2D/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.55
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("2_4mwl8")
+theme_override_font_sizes/normal_font_size = 31
+text = "1"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1

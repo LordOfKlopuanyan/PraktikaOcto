@@ -1,0 +1,189 @@
+[gd_scene load_steps=9 format=3 uid="uid://umqmrlmrp7rs"]
+
+[ext_resource type="FontFile" uid="uid://t57ym07jfrvc" path="res://Assets/Fonts/PixelatedBold.ttf" id="1_318th"]
+[ext_resource type="Script" uid="uid://giwna16q26hf" path="res://Scripts/Menus/pda_ui.gd" id="1_a3ho1"]
+[ext_resource type="FontFile" uid="uid://1gkx56610jsl" path="res://Assets/Fonts/PixelatedNums.otf" id="2_bgh6h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mh0gn"]
+bg_color = Color(0.39435276, 0.3943528, 0.39435264, 1)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0.09112144, 0.09112147, 0.09112137, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a3ho1"]
+bg_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_wflqi"]
+grow_begin = -1.0
+grow_end = -1.0
+thickness = 4
+vertical = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bgh6h"]
+bg_color = Color(0, 0, 0, 0.38431373)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a3ho1"]
+
+[node name="PDA_UI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a3ho1")
+
+[node name="PDA" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -898.16907
+offset_top = -508.0
+offset_right = 898.16907
+offset_bottom = 508.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mh0gn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PDA"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PDA/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.1
+theme_override_constants/separation = 28
+
+[node name="Name" type="Panel" parent="PDA/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.28
+
+[node name="PDA_CharName" type="Label" parent="PDA/VBoxContainer/HBoxContainer/Name"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 202.0
+offset_bottom = 52.0
+theme_override_fonts/font = ExtResource("1_318th")
+theme_override_font_sizes/font_size = 24
+text = "PlaceholderName"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PDA_Storage" type="Control" parent="PDA/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="Panel" parent="PDA/VBoxContainer/HBoxContainer/PDA_Storage"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.40500003
+anchor_right = 0.40500003
+offset_left = -219.87903
+offset_top = -1.0
+offset_right = 220.12097
+offset_bottom = 51.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_a3ho1")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PDA/VBoxContainer/HBoxContainer/PDA_Storage/Panel"]
+layout_mode = 0
+offset_right = 440.99976
+offset_bottom = 52.5
+
+[node name="WeaponCount" type="RichTextLabel" parent="PDA/VBoxContainer/HBoxContainer/PDA_Storage/Panel/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("2_bgh6h")
+theme_override_font_sizes/normal_font_size = 32
+text = "0⚔️"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="PDA/VBoxContainer/HBoxContainer/PDA_Storage/Panel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+theme_override_styles/separator = SubResource("StyleBoxLine_wflqi")
+
+[node name="CardCount" type="RichTextLabel" parent="PDA/VBoxContainer/HBoxContainer/PDA_Storage/Panel/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("2_bgh6h")
+theme_override_font_sizes/normal_font_size = 32
+text = "0🂠"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VSeparator2" type="VSeparator" parent="PDA/VBoxContainer/HBoxContainer/PDA_Storage/Panel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+theme_override_styles/separator = SubResource("StyleBoxLine_wflqi")
+
+[node name="ItemCount" type="RichTextLabel" parent="PDA/VBoxContainer/HBoxContainer/PDA_Storage/Panel/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("2_bgh6h")
+theme_override_font_sizes/normal_font_size = 32
+text = "0【】"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VSeparator3" type="VSeparator" parent="PDA/VBoxContainer/HBoxContainer/PDA_Storage/Panel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+theme_override_styles/separator = SubResource("StyleBoxLine_wflqi")
+
+[node name="ArtCount" type="RichTextLabel" parent="PDA/VBoxContainer/HBoxContainer/PDA_Storage/Panel/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("2_bgh6h")
+theme_override_font_sizes/normal_font_size = 32
+text = "0❃"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PDA_EscapeButton" type="Button" parent="PDA/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.09
+theme_override_fonts/font = ExtResource("1_318th")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_bgh6h")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_a3ho1")
+text = "×"
+icon_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PDA/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="PDA"]
+layout_mode = 2

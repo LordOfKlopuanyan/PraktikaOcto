@@ -1,0 +1,58 @@
+{
+    "Characters": {
+
+        "Loyd": {
+            "Type" : "Starter",
+            "Title" : "Первопроходец",
+            "Name" : "Лойд",
+            "Description" : "Лойд - первопроходец в своем роде, всегда рвящийся вперед в новые приключения. Не носит с собой какого-либо дополнительного снаряжения, но у него хорошая выдержка и харизма, что помогает ему лучше справиться с трудностями",
+            "Image" : "CharTemp.png",
+            "Animation" : "Test",
+            "PDA" : true,
+            "Health" : 50,
+            "Energy" : 3,
+            "Moves" : 1,
+            "Speed" : 50,
+            "Gimmick" : "Благодаря своей находчивости может носить больше предметов, лучше социализируется и переживает тяжелые моменты",
+            "EquipmentWeapon" : "",
+            "EquipmentItems" : "",
+            "EquipmentPassives" : "WorldLoyality",
+            "EquipmentArtifacts" : "",
+            "Cards" : {
+                "HeavyBlow" : 1,
+                "FastSlash" : 2,
+                "Attack" : 1,
+                "Defence" : 2,
+                "Evade" : 2
+            },
+            "Team" : []
+        },
+
+        "Sophy": {
+            "Type" : "Unlockable",
+            "Title" : "Жучиная длань",
+            "Name" : "Софи",
+            "Description" : "Девушка-насекомое со слабым характером. Имеет преимущество в бою в виде своей жучиной руки, позволяющей ей атаковать без нормального оружия, но так же не сможет его ей носить. Одна из ее черт - пугливость, поэтому спокойно сбегала с поля боя ранее.\n\nНекоторые части тела Софи обросли хитином, позволяющим ей более безболезненно переживать удары.",
+            "Image" : "Sophy.png",
+            "Animation" : "",
+            "PDA" : true,
+            "Health" : 65,
+            "Energy" : 3,
+            "Moves" : 1,
+            "Speed" : 40,
+            "Gimmick" : "Носит только одноручные оружия. Улучшенное здоровье. Быстрее восстанавливает и теряет моральный дух, общее его кол-во снижено",
+            "EquipmentWeapon" : "Bug_Arm",
+            "EquipmentItems" : "",
+            "EquipmentPassives" : "BugChitin",
+            "EquipmentArtifacts" : "",
+            "Cards" : {
+                "Bug_Sophy_Attack" : 2,
+                "Bug_Sophy_Pierce" : 1,
+                "Sophy_Defence" : 3,
+                "Bug_Sophy_Chitin" : 1,
+                "Flee" : 1
+            },
+            "Team" : []
+        }
+    }
+}

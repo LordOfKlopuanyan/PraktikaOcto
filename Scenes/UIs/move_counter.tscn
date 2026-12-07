@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3 uid="uid://pltfq3yr6cf5"]
+
+[ext_resource type="Script" uid="uid://bu3fap2u8m30c" path="res://Scripts/UI/move_counter.gd" id="1_8nfq1"]
+[ext_resource type="Texture2D" uid="uid://bp5rut4nosi5p" path="res://Assets/Sprites/UI/Battle/TempUIEnergy.png" id="1_pxqrm"]
+[ext_resource type="FontFile" uid="uid://wqmodnl42ee1" path="res://Assets/Fonts/PixelatedBig.ttf" id="2_8nfq1"]
+[ext_resource type="FontFile" uid="uid://1gkx56610jsl" path="res://Assets/Fonts/PixelatedNums.otf" id="4_pbmmq"]
+
+[node name="move_counter" type="Node2D"]
+script = ExtResource("1_8nfq1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(10, 45)
+scale = Vector2(9.577109, 3.6571085)
+texture = ExtResource("1_pxqrm")
+region_enabled = true
+region_rect = Rect2(234.04083, 205, 27.9823, 65.96054)
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(45.000004, 45)
+scale = Vector2(3.95511, 3.6571085)
+texture = ExtResource("1_pxqrm")
+region_enabled = true
+region_rect = Rect2(214, 205, 66, 66)
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(-24.999989, 45)
+scale = Vector2(3.95511, 3.6571085)
+texture = ExtResource("1_pxqrm")
+region_enabled = true
+region_rect = Rect2(214, 205, 66, 66)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+offset_left = -126.0
+offset_top = -61.0
+offset_right = 144.0
+offset_bottom = 124.0
+
+[node name="MoveNum" type="RichTextLabel" parent="MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.55
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("2_8nfq1")
+theme_override_fonts/bold_font = ExtResource("4_pbmmq")
+theme_override_font_sizes/normal_font_size = 71
+theme_override_font_sizes/bold_font_size = 92
+bbcode_enabled = true
+text = "1 [b]/[/b]1"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,29 @@
+{
+    "NPC" : {
+        
+        "Captains" : {
+            
+            "Marisha" : {
+                "Name" : "Мариша"
+            }
+
+        },
+
+        "Second" : {
+
+            "MarishaTest" : {
+                "Name" : "Мариша"
+            },
+            "SophyTest" : {
+                "Name" : "Софи"
+            },
+            "ElizaTest" : {
+                "Name" : "Элиза"
+            }
+        },
+
+        "Lore" : {
+
+        }
+    }
+}

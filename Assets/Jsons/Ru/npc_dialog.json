@@ -1,0 +1,15 @@
+{
+    "NPC" : {
+
+        "SecondEventPhrases" : {
+            
+            "TestingDialoge" : {
+                "SophyTest" : "Я Софи, я люблю какать",
+                "ElizaTest" : "Я Элиза, я люблю плакать",
+                "MarishaTest" : "Я Мариша, я люблю ЖРАТЬ ТРУПЫ"
+            }
+
+        }
+    }
+
+}

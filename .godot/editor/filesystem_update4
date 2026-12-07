@@ -1,0 +1,4 @@
+res://Scenes/Battle/player_battle.tscn
+res://Assets/Shaders/OutlineShader.gdshader
+res://Scripts/Data/Character.gd
+res://Scripts/Core/Battle/battle.gd

@@ -1,0 +1,19 @@
+{
+	"Enemies": {
+		"Basic": {
+			"Stickman": {
+				"ID": "Stickman",
+				"Name": "Стикмин",
+				"HP": 15,
+				"HPmax": 15,
+				"Energy": 2,
+				"Moves": 1,
+				"Animation": "Test",
+				"Cards": {
+					"Stick": 3,
+					"BIGstick": 1
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3 uid="uid://hhdof6vmmd5s"]
+
+[ext_resource type="Texture2D" uid="uid://be04ux55honet" path="res://Assets/Sprites/Characters/Ingame/TemplateAnimation2.png" id="1_rp71c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rp71c"]
+atlas = ExtResource("1_rp71c")
+region = Rect2(0, 400, 300, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82p3k"]
+atlas = ExtResource("1_rp71c")
+region = Rect2(300, 400, 300, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_utlou"]
+atlas = ExtResource("1_rp71c")
+region = Rect2(0, 0, 300, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_68gq5"]
+atlas = ExtResource("1_rp71c")
+region = Rect2(300, 0, 300, 400)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rp71c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82p3k")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_utlou")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_68gq5")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}]

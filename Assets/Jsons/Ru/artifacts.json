@@ -1,0 +1,11 @@
+{
+    "Artifacts": {
+
+        "CPU_Projector" : {
+            "Name" : "ЦПУ-Проектор",
+            "Slot" : "Main",
+            "Description" : "ЦПУ усиливает всех персонажей"
+        }
+
+    }
+}

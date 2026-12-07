@@ -1,0 +1,276 @@
+[gd_scene load_steps=13 format=3 uid="uid://3fnl173j13wx"]
+
+[ext_resource type="Script" uid="uid://7035pjc7a3al" path="res://Scripts/Menus/menu.gd" id="1_f02fa"]
+[ext_resource type="FontFile" uid="uid://wqmodnl42ee1" path="res://Assets/Fonts/PixelatedBig.ttf" id="2_k5wdv"]
+[ext_resource type="Texture2D" uid="uid://b2n2lboht2qr4" path="res://Assets/DiscordRichPresence/DiscordIconTemp.png" id="3_k5wdv"]
+[ext_resource type="FontFile" uid="uid://t57ym07jfrvc" path="res://Assets/Fonts/PixelatedBold.ttf" id="4_ieink"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xhh6f"]
+bg_color = Color(0.17254902, 0.18039216, 0.16470589, 0.18039216)
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1rerr"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k5wdv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k5wdv"]
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f02fa"]
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_saa70"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f02fa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_65l4t"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f02fa")
+
+[node name="Menuing" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.43400002
+anchor_bottom = 1.0
+offset_right = 0.031982422
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xhh6f")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menuing"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 13
+
+[node name="Name" type="MarginContainer" parent="Menuing/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 8
+
+[node name="Naming" type="Label" parent="Menuing/VBoxContainer/Name"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_k5wdv")
+theme_override_font_sizes/font_size = 71
+text = "NEREIS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Space" type="MarginContainer" parent="Menuing/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 25
+
+[node name="HSeparator" type="HSeparator" parent="Menuing/VBoxContainer/Space"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxFlat_1rerr")
+
+[node name="NewGame" type="MarginContainer" parent="Menuing/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.15
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 5
+
+[node name="NewGame" type="Button" parent="Menuing/VBoxContainer/NewGame"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_k5wdv")
+theme_override_font_sizes/font_size = 51
+theme_override_styles/focus = SubResource("StyleBoxEmpty_k5wdv")
+text = "New game"
+autowrap_mode = 3
+
+[node name="Continue" type="MarginContainer" parent="Menuing/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.15
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 5
+
+[node name="Continue" type="Button" parent="Menuing/VBoxContainer/Continue"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_k5wdv")
+theme_override_font_sizes/font_size = 51
+theme_override_styles/focus = SubResource("StyleBoxEmpty_k5wdv")
+text = "Continue"
+autowrap_mode = 3
+
+[node name="NoContinue" type="Button" parent="Menuing/VBoxContainer/Continue"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_k5wdv")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/pressed = SubResource("StyleBoxFlat_k5wdv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_f02fa")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_saa70")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f02fa")
+autowrap_mode = 3
+
+[node name="Label" type="Label" parent="Menuing/VBoxContainer/Continue/NoContinue"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_k5wdv")
+theme_override_font_sizes/font_size = 51
+theme_override_styles/focus = SubResource("StyleBoxEmpty_65l4t")
+text = "Continue"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stats" type="MarginContainer" parent="Menuing/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.15
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 5
+
+[node name="Stats" type="Button" parent="Menuing/VBoxContainer/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_k5wdv")
+theme_override_font_sizes/font_size = 51
+theme_override_styles/focus = SubResource("StyleBoxEmpty_k5wdv")
+text = "Stats"
+autowrap_mode = 3
+
+[node name="Settings" type="MarginContainer" parent="Menuing/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.15
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 5
+
+[node name="Settings" type="Button" parent="Menuing/VBoxContainer/Settings"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_k5wdv")
+theme_override_font_sizes/font_size = 51
+theme_override_styles/focus = SubResource("StyleBoxEmpty_k5wdv")
+text = "Settings"
+autowrap_mode = 3
+
+[node name="Quit" type="MarginContainer" parent="Menuing/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.15
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 5
+
+[node name="Quit" type="Button" parent="Menuing/VBoxContainer/Quit"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_k5wdv")
+theme_override_font_sizes/font_size = 51
+theme_override_styles/focus = SubResource("StyleBoxEmpty_k5wdv")
+text = "Quit"
+autowrap_mode = 3
+
+[node name="ALPHAWIP" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 942.0
+offset_top = 93.0
+offset_right = 1820.0
+offset_bottom = 974.0
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 80
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ALPHAWIP"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("4_ieink")
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "[rainbow freq=0.1 sat=0.5 val=1]This is HEAVY WIP alpha version of the game. We still happy to present it, but everything is not done and can be changed, thank you!
+Please do not record, share or send our work without permission, you can give links to game server, but not spread these screenshots, videos or build of the game![/rainbow]"
+
+[node name="Discord" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -80.0
+offset_right = 240.0
+offset_bottom = 240.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.25, 0.25)
+texture_normal = ExtResource("3_k5wdv")
+
+[node name="LinkButton" type="LinkButton" parent="Discord"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -322.0
+offset_top = -320.0
+grow_horizontal = 0
+grow_vertical = 0
+uri = "https://discord.gg/2QaePZKCzc"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -242.0
+offset_top = -34.0
+offset_right = -78.0
+offset_bottom = -1.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/normal_font = ExtResource("4_ieink")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[rainbow freq=2 sat=0.05 val=1]v0.01a [/rainbow]"
+scroll_active = false
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[connection signal="pressed" from="Menuing/VBoxContainer/NewGame/NewGame" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Menuing/VBoxContainer/NewGame/NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="Menuing/VBoxContainer/Continue/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Menuing/VBoxContainer/Quit/Quit" to="." method="_on_quit_pressed"]

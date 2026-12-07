@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://dnltbuyefte1o"]
+
+[ext_resource type="Script" uid="uid://2c5dlj77xv2a" path="res://Scripts/UI/feedback_panel.gd" id="1_75rax"]
+[ext_resource type="FontFile" uid="uid://dmufo0hsm6kju" path="res://Assets/Fonts/Pixelated.ttf" id="1_erb8q"]
+[ext_resource type="FontFile" uid="uid://t57ym07jfrvc" path="res://Assets/Fonts/PixelatedBold.ttf" id="3_31ngw"]
+
+[node name="HTTPRequest" type="HTTPRequest"]
+script = ExtResource("1_75rax")
+
+[node name="FORM" type="TextEdit" parent="."]
+unique_name_in_owner = true
+offset_right = 763.6832
+offset_bottom = 430.0
+theme_override_fonts/font = ExtResource("1_erb8q")
+theme_override_font_sizes/font_size = 48
+placeholder_text = "Введите шото"
+
+[node name="SUBMIT" type="Button" parent="FORM"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 555.0
+offset_top = 348.0
+offset_right = 758.0
+offset_bottom = 428.0
+theme_override_fonts/font = ExtResource("3_31ngw")
+theme_override_font_sizes/font_size = 48
+text = "SUBMIT"
+
+[connection signal="pressed" from="FORM/SUBMIT" to="." method="_on_submit_pressed"]

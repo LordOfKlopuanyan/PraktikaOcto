@@ -1,0 +1,71 @@
+{
+
+	"Cards": {
+
+		"Attack": {
+			"Name" : "Простая атака",
+			"Rarity" : 0,
+			"Cost" : 1,
+			"Image" : "",
+			"KeywordWeapon" : "HandWeapons",
+			"Action" : ["Attack"],
+			"ActionNum" : ["6~9"],
+			"SpecEff" : [""],
+			"ActionEff" : ["", ""],
+			"ActionEffNum" : ["", ""]
+		},
+
+		"FastSlash": {
+			"Name" : "Быстро разрезать",
+			"Rarity" : 0,
+			"Cost" : 2,
+			"Image" : "",
+			"KeywordWeapon" : "HandWeapons",
+			"Action" : ["Attack", "Attack"],
+			"ActionNum" : ["6~8", "7~9"],
+			"SpecEff" : [""],
+			"ActionEff" : ["", ""],
+			"ActionEffNum" : ["", ""]
+		},
+
+		"HeavyBlow": {
+			"Name" : "Тяжелый удар",
+			"Rarity" : 0,
+			"Cost" : 3,
+			"Image" : "",
+			"KeywordWeapon" : "HandWeapons",
+			"Action" : ["Attack"],
+			"ActionNum" : ["15~20"],
+			"SpecEff" : [""],
+			"ActionEff" : ["", ""],
+			"ActionEffNum" : ["", ""]
+		},
+
+		"Defence": {
+			"Name" : "Простая защита",
+			"Rarity" : 0,
+			"Cost" : 1,
+			"Image" : "",
+			"KeywordWeapon" : "HandWeapons",
+			"Action" : ["Defend"],
+			"ActionNum" : ["5~8"],
+			"SpecEff" : [""],
+			"ActionEff" : ["", ""],
+			"ActionEffNum" : ["", ""]
+		},
+
+		"Evade": {
+			"Name" : "Простой уклон.",
+			"Rarity" : 0,
+			"Cost" : 1,
+			"Image" : "",
+			"KeywordWeapon" : "",
+			"Action" : ["Evade"],
+			"ActionNum" : ["5~6"],
+			"SpecEff" : [""],
+			"ActionEff" : ["", ""],
+			"ActionEffNum" : ["", ""]
+		}
+	}
+
+}

@@ -1,0 +1,57 @@
+[gd_scene load_steps=8 format=3 uid="uid://d1rm63lbpkr12"]
+
+[ext_resource type="Script" uid="uid://pt65egc6osn8" path="res://Scripts/Core/Battle/battle.gd" id="1_ctrys"]
+[ext_resource type="PackedScene" uid="uid://d6bt6w8fncgt" path="res://Scenes/Battle/player_battle.tscn" id="2_86m7q"]
+[ext_resource type="Script" uid="uid://bepo8g0od2t1j" path="res://Scripts/Core/Battle/card_manager.gd" id="6_86m7q"]
+[ext_resource type="Script" uid="uid://lalob3entvoe" path="res://Scripts/Core/Battle/player_hand.gd" id="6_su0sa"]
+[ext_resource type="PackedScene" uid="uid://cpf8tqycg14ok" path="res://Scenes/UIs/energy_container.tscn" id="6_uprdy"]
+[ext_resource type="PackedScene" uid="uid://d8r5i0qcex6y" path="res://Scenes/UIs/next_turn_but.tscn" id="7_su0sa"]
+[ext_resource type="PackedScene" uid="uid://pltfq3yr6cf5" path="res://Scenes/UIs/move_counter.tscn" id="7_uprdy"]
+
+[node name="Battle" type="Node2D"]
+script = ExtResource("1_ctrys")
+
+[node name="PlayerBattle" parent="." instance=ExtResource("2_86m7q")]
+position = Vector2(151, 451)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Point" type="Node2D" parent="CanvasLayer"]
+unique_name_in_owner = true
+position = Vector2(1075, 432)
+
+[node name="Point2" type="Node2D" parent="CanvasLayer"]
+unique_name_in_owner = true
+position = Vector2(1255, 432)
+
+[node name="Point3" type="Node2D" parent="CanvasLayer"]
+unique_name_in_owner = true
+position = Vector2(1435, 432)
+
+[node name="Point4" type="Node2D" parent="CanvasLayer"]
+unique_name_in_owner = true
+position = Vector2(1615, 432)
+
+[node name="Point5" type="Node2D" parent="CanvasLayer"]
+unique_name_in_owner = true
+position = Vector2(1795, 432)
+
+[node name="CardManager" type="Node2D" parent="."]
+unique_name_in_owner = true
+z_index = 1
+script = ExtResource("6_86m7q")
+
+[node name="PlayerHand" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("6_su0sa")
+
+[node name="Energy_Container" parent="." instance=ExtResource("6_uprdy")]
+position = Vector2(115, 116)
+scale = Vector2(0.30884832, 0.30884832)
+
+[node name="Next_Turn_But" parent="." instance=ExtResource("7_su0sa")]
+position = Vector2(1726, 61)
+
+[node name="move_counter" parent="." instance=ExtResource("7_uprdy")]
+position = Vector2(279, 63.000008)
+scale = Vector2(0.48435903, 0.48435903)

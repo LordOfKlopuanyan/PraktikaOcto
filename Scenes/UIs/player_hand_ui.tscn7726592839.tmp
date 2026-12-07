@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cjh3fqitvlb21"]
+
+[ext_resource type="Script" uid="uid://lalob3entvoe" path="res://Scripts/Menus/player_hand_ui.gd" id="1_73nmu"]
+
+[node name="PlayerHand" type="Node2D"]
+script = ExtResource("1_73nmu")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
